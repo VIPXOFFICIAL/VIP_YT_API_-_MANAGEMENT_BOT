@@ -1,0 +1,46 @@
+sudo nano /etc/systemd/system/vip-api.service
+
+
+
+
+
+
+[Unit]
+Description=VIP X OFFICIAL YouTube Download API
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/api
+Environment="PATH=/home/ubuntu/.local/bin:/home/ubuntu/.deno/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="BGUTIL_PROVIDER_URL=http://localhost:4416"
+Environment="YTDLP_POT_PROVIDER=bgutil:http"
+ExecStart=/usr/bin/python3 /home/ubuntu/api/main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ubuntu/api/api.log
+StandardError=append:/home/ubuntu/api/api_error.log
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+
+
+
+
+
+
+
+
+
+sudo systemctl daemon-reload
+sudo systemctl enable vip-api
+sudo systemctl start vip-api
+sudo systemctl status vip-api
+
+
+sudo systemctl stop vip-api

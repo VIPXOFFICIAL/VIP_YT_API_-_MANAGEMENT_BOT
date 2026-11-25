@@ -1,0 +1,213 @@
+cd ~/api
+
+# Clean
+rm -f /tmp/direct_audio.m4a
+
+# Direct yt-dlp test
+time yt-dlp \
+  --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --sleep-requests 0 \
+  --no-check-formats \
+  --no-part \
+  --concurrent-fragments 32 \
+  --http-chunk-size 10M \
+  -f "140/139/251/250" \
+  -o /tmp/direct_audio.m4a \
+  "https://youtu.be/dQw4w9WgXcQ"
+
+ls -lh /tmp/direct_audio.m4a
+
+
+
+
+
+
+
+FULL RESPONSE 👇
+
+ubuntu@ip-172-31-8-94:~/api$ cd ~/api
+# Clean
+rm -f /tmp/direct_audio.m4a
+# Direct yt-dlp test
+time yt-dlp \
+  --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --sleep-requests 0 \
+  --no-check-formats \
+  --no-part \
+  --concurrent-fragments 32 \
+  --http-chunk-size 10M \
+  -f "140/139/251/250" \
+  -o /tmp/direct_audio.m4a \
+  "https://youtu.be/dQw4w9WgXcQ"
+ls -lh /tmp/direct_audio.m4a
+[youtube] Extracting URL: https://youtu.be/dQw4w9WgXcQ
+[youtube] dQw4w9WgXcQ: Downloading webpage
+[youtube] dQw4w9WgXcQ: Downloading visionos player API JSON
+[youtube] dQw4w9WgXcQ: Downloading m3u8 information
+[youtube] [pot:bgutil:http] Generating a gvs PO Token for web client via bgutil HTTP server
+[youtube] dQw4w9WgXcQ: Downloading player 4fd832e7-main
+[youtube] [jsc:deno] Solving JS challenges using deno
+[info] dQw4w9WgXcQ: Downloading 1 format(s): 140
+[download] Destination: /tmp/direct_audio.m4a
+[download] 100% of    3.29MiB in 00:00:00 at 5.28MiB/s
+[FixupM4a] Correcting container of "/tmp/direct_audio.m4a"
+real    0m5.224s
+user    0m1.826s
+sys     0m0.434s
+-rw-rw-r-- 1 ubuntu ubuntu 3.3M Sep 20 14:21 /tmp/direct_audio.m4a
+ubuntu@ip-172-31-8-94:~/api$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+cd ~/api
+
+# 3 baar same video test karo (fresh download na karo, cache use karo)
+echo "═══════════════════════════════════════════"
+echo "TEST 1:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test1.m4a \
+  "https://youtu.be/dQw4w9WgXcQ" 2>&1 | grep "Sleeping\|real"
+
+echo ""
+echo "TEST 2:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test2.m4a \
+  "https://youtu.be/9bZkp7q19f0" 2>&1 | grep "Sleeping\|real"
+
+echo ""
+echo "TEST 3:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test3.m4a \
+  "https://youtu.be/kJQP7kiw5Fk" 2>&1 | grep "Sleeping\|real"
+  
+  
+  
+  
+  
+  
+  
+FULL RESPONSE 👇👇
+ubuntu@ip-172-31-8-94:~$ cd ~/api
+# 3 baar same video test karo (fresh download na karo, cache use karo)
+echo "═══════════════════════════════════════════"
+echo "TEST 1:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test1.m4a \
+  "https://youtu.be/dQw4w9WgXcQ" 2>&1 | grep "Sleeping\|real"
+echo ""
+echo "TEST 2:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test2.m4a \
+  "https://youtu.be/9bZkp7q19f0" 2>&1 | grep "Sleeping\|real"
+echo ""
+echo "TEST 3:"
+time yt-dlp --cookies cookies/youtube.txt \
+  --proxy "socks5h://127.0.0.1:1080" \
+  --js-runtimes quickjs \
+  --extractor-args "youtube:player_client=android" \
+  --extractor-args "youtube:po_token=android.gvs+" \
+  --no-check-formats --no-part \
+  -f "140/bestaudio" \
+  -o /tmp/test3.m4a \
+  "https://youtu.be/kJQP7kiw5Fk" 2>&1 | grep "Sleeping\|real"
+═══════════════════════════════════════════
+TEST 1:
+real    0m4.840s
+user    0m1.836s
+sys     0m0.415s
+TEST 2:
+real    0m2.964s
+user    0m0.665s
+sys     0m0.248s
+TEST 3:
+real    0m3.114s
+user    0m0.649s
+sys     0m0.246s
+ubuntu@ip-172-31-8-94:~/api$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Same video via API
+echo "═══════════════════════════════════════════"
+echo "🚀 API TEST - xVU2UDaFOfE"
+echo "═══════════════════════════════════════════"
+
+time curl -m 90 -o /dev/null \
+  -s -w "
+TTFB:             %{time_starttransfer}s
+Total Time:       %{time_total}s
+HTTP Status:      %{http_code}
+Download Speed:   %{speed_download} B/s
+Download Size:    %{size_download} bytes
+Cache Header:     %header{X-Cache}
+Response Time:    %header{X-Response-Time}
+" \
+"https://vipxofficial.in/download?url=https://youtu.be/1TlHM1lR09o&type=audio&api_key=vipx0Q04zxs9xffnzEEhtytljRM8UFTH"
+

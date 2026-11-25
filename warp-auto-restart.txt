@@ -1,0 +1,3 @@
+# Aaj ka log
+sudo cat /var/log/warp-auto-restart.log
+

@@ -1,0 +1,8 @@
+# Force WARP re-register
+sudo docker stop warp-proxy
+sudo docker rm warp-proxy
+sudo rm -rf ~/warp-proxy/data
+cd ~/warp-proxy
+sudo docker-compose up -d
+sleep 20
+curl -m 5 -x socks5h://127.0.0.1:1080 -s https://www.cloudflare.com/cdn-cgi/trace | grep -E "warp|ip"

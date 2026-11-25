@@ -1,0 +1,47 @@
+# VIP_X_OFFICIAL - @VIP_X_OFFICIAL
+# ============================================================
+
+# Secrets
+.env
+*.session
+*.session-journal
+keys.json
+bot.db
+*.db
+*.db-journal
+
+# Cookies (user must supply their own)
+cookies/youtube.txt
+cookies/*.txt
+!cookies/.gitkeep
+
+# Downloads & cache
+downloads/*
+!downloads/.gitkeep
+!downloads/Youtube.py
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+
+# Logs
+*.log
+api.log
+api_error.log
+bot.log
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Temp
+/tmp/
+*.tmp
+*.bak
